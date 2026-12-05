@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator-card" aria-label="Calculator">
+      <header class="calculator-header">
+        <h1 class="app-title">Calculator</h1>
+        <span class="keyboard-hint" aria-hidden="true">Keyboard Ready</span>
+      </header>
+
+      <form class="calculator-form" id="calculatorForm" aria-label="Calculator keypad and display">
+        <div class="display-panel">
+          <p id="history" class="history" aria-live="polite"></p>
+          <input
+            type="text"
+            id="display"
+            class="display"
+            value="0"
+            readonly
+            aria-label="Calculator display"
+          />
+        </div>
+
+        <div class="keypad" id="keypad" role="group" aria-label="Calculator keys">
+          <!-- Row 1: Functions and Division -->
+          <button type="button" class="key key-function" data-action="all-clear" aria-label="All Clear">AC</button>
+          <button type="button" class="key key-function" data-action="clear-entry" aria-label="Clear Current Entry">C</button>
+          <button type="button" class="key key-function" data-action="percent" aria-label="Percentage">%</button>
+          <button type="button" class="key key-operator" data-action="operator" data-value="/" aria-label="Divide">&divide;</button>
+
+          <!-- Row 2: 7 8 9 × -->
+          <button type="button" class="key key-number" data-action="digit" data-value="7" aria-label="Seven">7</button>
+          <button type="button" class="key key-number" data-action="digit" data-value="8" aria-label="Eight">8</button>
+          <button type="button" class="key key-number" data-action="digit" data-value="9" aria-label="Nine">9</button>
+          <button type="button" class="key key-operator" data-action="operator" data-value="*" aria-label="Multiply">&times;</button>
+
+          <!-- Row 3: 4 5 6 − -->
+          <button type="button" class="key key-number" data-action="digit" data-value="4" aria-label="Four">4</button>
+          <button type="button" class="key key-number" data-action="digit" data-value="5" aria-label="Five">5</button>
+          <button type="button" class="key key-number" data-action="digit" data-value="6" aria-label="Six">6</button>
+          <button type="button" class="key key-operator" data-action="operator" data-value="-" aria-label="Subtract">&minus;</button>
+
+          <!-- Row 4: 1 2 3 + -->
+          <button type="button" class="key key-number" data-action="digit" data-value="1" aria-label="One">1</button>
+          <button type="button" class="key key-number" data-action="digit" data-value="2" aria-label="Two">2</button>
+          <button type="button" class="key key-number" data-action="digit" data-value="3" aria-label="Three">3</button>
+          <button type="button" class="key key-operator" data-action="operator" data-value="+" aria-label="Add">+</button>
+
+          <!-- Row 5: 0 (wide), Decimal, Equals -->
+          <button type="button" class="key key-number key-zero" data-action="digit" data-value="0" aria-label="Zero">0</button>
+          <button type="button" class="key key-number" data-action="decimal" data-value="." aria-label="Decimal point">.</button>
+          <button type="button" class="key key-equals" data-action="equals" aria-label="Equals">=</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

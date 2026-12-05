@@ -1,0 +1,283 @@
+/* ==========================================================================
+   CSS Variables & Automatic Dark Mode (prefers-color-scheme)
+   ========================================================================== */
+:root {
+  --bg-page: linear-gradient(145deg, #e2e8f0 0%, #f8fafc 100%);
+  --bg-card: #ffffff;
+  --bg-display: #f1f5f9;
+  --border-card: #cbd5e1;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-error: #dc2626;
+  --shadow-card: 0 20px 45px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  /* Distinct Key Palettes */
+  --key-num-bg: #f8fafc;
+  --key-num-hover: #e2e8f0;
+  --key-num-text: #0f172a;
+
+  --key-fn-bg: #e2e8f0;
+  --key-fn-hover: #cbd5e1;
+  --key-fn-text: #1e293b;
+
+  --key-op-bg: #dbeafe;
+  --key-op-hover: #bfdbfe;
+  --key-op-text: #1d4ed8;
+  --key-op-active-bg: #2563eb;
+  --key-op-active-text: #ffffff;
+
+  --key-eq-bg: #2563eb;
+  --key-eq-hover: #1d4ed8;
+  --key-eq-text: #ffffff;
+
+  --focus-ring: #06b6d4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: linear-gradient(145deg, #090d16 0%, #111827 100%);
+    --bg-card: #161f30;
+    --bg-display: #0f172a;
+    --border-card: #26334d;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-error: #f87171;
+    --shadow-card: 0 24px 54px rgba(0, 0, 0, 0.48);
+
+    --key-num-bg: #1e293b;
+    --key-num-hover: #334155;
+    --key-num-text: #f8fafc;
+
+    --key-fn-bg: #334155;
+    --key-fn-hover: #475569;
+    --key-fn-text: #e2e8f0;
+
+    --key-op-bg: rgba(37, 99, 235, 0.24);
+    --key-op-hover: rgba(37, 99, 235, 0.38);
+    --key-op-text: #93c5fd;
+    --key-op-active-bg: #3b82f6;
+    --key-op-active-text: #ffffff;
+
+    --key-eq-bg: #3b82f6;
+    --key-eq-hover: #2563eb;
+    --key-eq-text: #ffffff;
+  }
+}
+
+/* ==========================================================================
+   Base & Page Layout
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 400px;
+}
+
+.calculator-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 24px;
+  padding: clamp(1rem, 3.5vw, 1.5rem);
+  box-shadow: var(--shadow-card);
+}
+
+.calculator-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+
+.app-title {
+  margin: 0;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+.keyboard-hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--bg-display);
+  border: 1px solid var(--border-card);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   Display & History Line
+   ========================================================================== */
+.display-panel {
+  background-color: var(--bg-display);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.history {
+  margin: 0;
+  min-height: 1.25rem;
+  text-align: right;
+  font-size: clamp(0.8rem, 2.5vw, 0.92rem);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.display {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  text-align: right;
+  font-family: inherit;
+  font-size: clamp(1.75rem, 6.5vw, 2.45rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 0;
+  outline: none;
+}
+
+.display.is-error {
+  color: var(--text-error);
+  font-size: clamp(1.05rem, 4vw, 1.35rem);
+}
+
+/* ==========================================================================
+   CSS Grid Keypad & Button Styles
+   ========================================================================== */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.5rem, 2vw, 0.75rem);
+}
+
+.key {
+  min-height: clamp(50px, 13vw, 64px);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: clamp(1.05rem, 3.8vw, 1.3rem);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 90ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.key:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Pressed-state animation for mouse, touch, and keyboard triggers */
+.key:active,
+.key.is-pressed {
+  transform: scale(0.94);
+}
+
+.key-number {
+  background-color: var(--key-num-bg);
+  color: var(--key-num-text);
+  border-color: var(--border-card);
+}
+
+.key-number:hover {
+  background-color: var(--key-num-hover);
+}
+
+.key-function {
+  background-color: var(--key-fn-bg);
+  color: var(--key-fn-text);
+}
+
+.key-function:hover {
+  background-color: var(--key-fn-hover);
+}
+
+.key-operator {
+  background-color: var(--key-op-bg);
+  color: var(--key-op-text);
+  font-size: clamp(1.2rem, 4.2vw, 1.45rem);
+}
+
+.key-operator:hover {
+  background-color: var(--key-op-hover);
+}
+
+.key-operator.is-active {
+  background-color: var(--key-op-active-bg);
+  color: var(--key-op-active-text);
+}
+
+.key-equals {
+  background-color: var(--key-eq-bg);
+  color: var(--key-eq-text);
+  font-size: clamp(1.25rem, 4.2vw, 1.5rem);
+}
+
+.key-equals:hover {
+  background-color: var(--key-eq-hover);
+}
+
+.key-zero {
+  grid-column: span 2;
+}
+
+/* ==========================================================================
+   Media Query for Very Small Screens (e.g. 320px phones)
+   ========================================================================== */
+@media (max-width: 360px) {
+  body {
+    padding: 0.45rem;
+  }
+
+  .calculator-card {
+    border-radius: 18px;
+    padding: 0.85rem;
+  }
+
+  .display-panel {
+    padding: 0.7rem 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .keypad {
+    gap: 0.4rem;
+  }
+
+  .key {
+    min-height: 46px;
+    border-radius: 11px;
+  }
+
+  .keyboard-hint {
+    display: none;
+  }
+}
